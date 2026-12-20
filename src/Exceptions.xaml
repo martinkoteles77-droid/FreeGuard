@@ -1,0 +1,38 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FreeGuard - Exceptions" Width="660" Height="640" MinWidth="520" MinHeight="520"
+        WindowStartupLocation="CenterOwner" Background="#0E1014" Foreground="#E7E9EE"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" UseLayoutRounding="True">
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <TextBlock Style="{StaticResource Title}" FontSize="20" Margin="6,0" Text="Not scanned"/>
+    <TextBlock Grid.Row="1" Style="{StaticResource Sub}" Margin="6,4,6,4"
+               Text="Files and folders here are skipped by the scanner. Only add things you fully trust: malware hides in excluded folders."/>
+    <Border Grid.Row="2" Style="{StaticResource Card}"><DockPanel>
+      <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+        <Button x:Name="BtnAddFolder" Content="Add folder"/>
+        <Button x:Name="BtnAddFile" Content="Add file"/>
+        <Button x:Name="BtnRemove" Content="Remove selected" Style="{StaticResource Ghost}"/>
+      </WrapPanel>
+      <ListBox x:Name="ExList"/>
+    </DockPanel></Border>
+
+    <TextBlock Grid.Row="3" Style="{StaticResource Title}" FontSize="20" Margin="6,14,6,0" Text="Detected threats"/>
+    <TextBlock Grid.Row="4" Style="{StaticResource Sub}" Margin="6,4,6,4"
+               Text="False positive, or a tool you trust? Allow it: Defender stops blocking it and restores it from quarantine."/>
+    <Border Grid.Row="5" Style="{StaticResource Card}"><DockPanel>
+      <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+        <Button x:Name="BtnAllow" Content="Allow and restore"/>
+      </WrapPanel>
+      <ListBox x:Name="ThreatList"/>
+    </DockPanel></Border>
+  </Grid>
+</Window>

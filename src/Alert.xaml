@@ -1,0 +1,29 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FreeGuard - Threat found" Width="620" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Topmost="True" Background="#0E1014" Foreground="#E7E9EE"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" UseLayoutRounding="True">
+  <StackPanel Margin="24">
+    <DockPanel Margin="0,0,0,16">
+      <Ellipse x:Name="Dot" Width="14" Height="14" Fill="#FF5C6C" VerticalAlignment="Center" Margin="0,0,14,0"/>
+      <StackPanel>
+        <TextBlock x:Name="Headline" FontSize="22" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI" TextWrapping="Wrap"/>
+        <TextBlock x:Name="Verdict" Foreground="#8A90A2" TextWrapping="Wrap" Margin="0,4,0,0"/>
+      </StackPanel>
+    </DockPanel>
+    <Border Style="{StaticResource Card}" Margin="0">
+      <Grid x:Name="Facts">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+      </Grid>
+    </Border>
+    <WrapPanel Margin="0,16,0,0">
+      <Button x:Name="BtnKeep" Content="Keep blocked"/>
+      <Button x:Name="BtnTrust" Content="Trust it" Style="{StaticResource Ghost}"/>
+      <Button x:Name="BtnInfo" Content="Details &#x2197;" Style="{StaticResource Ghost}"/>
+      <Button x:Name="BtnFolder" Content="Open folder" Style="{StaticResource Ghost}"/>
+    </WrapPanel>
+  </StackPanel>
+</Window>
