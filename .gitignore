@@ -1,0 +1,4 @@
+build/
+dist/
+# PC-specific scripts (contain local paths)
+personal/
