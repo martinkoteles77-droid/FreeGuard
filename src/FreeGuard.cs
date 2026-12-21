@@ -451,6 +451,7 @@ icacls $d /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F
         On(w, "BtnVpn", () => Open("ms-settings:network-vpn"));
         On(w, "BtnProton", () => Open("https://protonvpn.com/free-vpn"));
         On(w, "BtnTamper", () => Open("windowsdefender://threatsettings"));
+        On(w, "BtnRealtime", ToggleRealtime);
         w.Loaded += async (s, e) => await Refresh();
 
         // Closing the window only hides it: protection keeps running in the tray.
@@ -937,12 +938,35 @@ icacls $d /inheritance:r /grant:r '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F
         int.TryParse(p[1], out age);
         int.TryParse(p[3], out asr);
         tamperBtn.Visibility = tamper ? Visibility.Collapsed : Visibility.Visible;
+        rtpOn = rtp;
+        ((Button)w.FindName("BtnRealtime")).Content = rtp ? "Real-time: On" : "Real-time: Off";
         string sub = string.Format("Definitions {0} day(s) old  ·  Tamper protection {5}  ·  Ransomware shield {1}  ·  Exploit rules {2}/{3}  ·  Network protection {4}",
             age, cfa ? "on" : "off", asr, AsrCount, net ? "on" : "off", tamper ? "on" : "OFF");
         if (!rtp) SetStatus("#FF5C6C", "At risk: real-time protection is off", "Turn it on in Windows Security > Virus & threat protection.  ·  " + sub);
         else if (!tamper) SetStatus("#F2C94C", "Turn on Tamper Protection so malware can't switch Defender off", sub);
         else if (cfa && net && asr >= AsrCount) SetStatus("#3DDC97", "Maximum protection", sub);
         else SetStatus("#F2C94C", "Protected. Enable Max protection for full coverage", sub);
+    }
+
+    bool rtpOn = true;
+
+    async Task ToggleRealtime()
+    {
+        bool turnOn = !rtpOn;
+        if (!turnOn && !Ask("Turn OFF real-time protection?\n\nNew and opened files won't be checked for viruses until you turn it back on. " +
+                            "Windows turns it back on by itself after a while."))
+            return;
+        if (!turnOn) defenderOffAlarm = true;   // you chose this, so the watchdog shouldn't alarm
+        await Run("Set-MpPreference -DisableRealtimeMonitoring $" + (turnOn ? "false" : "true"), true);
+        await Refresh();
+        if (rtpOn != turnOn)
+        {
+            // Tamper Protection blocks programs (malware and FreeGuard alike) from changing this; only Windows Security's own switch can.
+            Ask("Tamper Protection only lets Windows Security change this setting.\n\n" +
+                "Windows Security will open: flip \"Real-time protection\" " + (turnOn ? "on" : "off") + ", then click Refresh here.");
+            Open("windowsdefender://threatsettings");
+        }
+        else Print("Real-time protection is now " + (turnOn ? "on." : "OFF."));
     }
 
     async Task Scan(string type)
